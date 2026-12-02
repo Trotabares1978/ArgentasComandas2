@@ -11,8 +11,8 @@ android {
         applicationId = "com.trotabares.argentascomandas"
         minSdk = 26
         targetSdk = 35
-        versionCode = 47
-        versionName = "0.4.7"
+        versionCode = 48
+        versionName = "0.4.8"
         resValue("string", "app_name", "Argentas")
     }
 

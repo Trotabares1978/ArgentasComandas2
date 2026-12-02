@@ -15,7 +15,7 @@ checks = {
     "app does not clear all local storage": "localStorage.clear(" not in html,
     "app does not remove its operational database key": not re.search(r'localStorage\\.removeItem\\(\\s*KEY', html),
     "Android backup remains enabled": 'android:allowBackup="true"' in manifest,
-    "malformed local data is not silently overwritten during startup": "function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.products)&&Array.isArray(d.orders))return d}catch(e){}return{products:defaults,orders:[],nextOrder:1,updatedAt:Date.now()}}" not in html,
+    "malformed local data is not silently overwritten during startup": "Base local ilegible: se bloqueó el inicio para evitar sobrescribir datos" in html and "Esquema local inesperado: inicio bloqueado" in html,
 }
 failed = [name for name, ok in checks.items() if not ok]
 for name, ok in checks.items():

@@ -22,6 +22,10 @@ jobs:
           java-version: "17"
       - name: Prepare Argentas
         run: python3 scripts/prepare_argentas.py
+      - name: Refresh Caja UI after remote sync
+        run: python3 scripts/fix_cash_ui_sync.py
+      - name: Restore comanda timer and delay alerts
+        run: python3 scripts/fix_comanda_timers.py
       - name: Patch WhatsApp Caja
         run: python3 scripts/patch_whatsapp_directo.py
       - name: Prepare icon

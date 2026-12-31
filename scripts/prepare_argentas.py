@@ -65,7 +65,7 @@ replace_once(
 )
 replace_once(
     '''e2:{id:"e2",baseImg:d7},pi1:''',
-    '''e2:{id:"e2",baseImg:d7},e3:{id:"e3",baseImg:"cerveza-500cc.svg"},pi1:''',
+    '''e2:{id:"e2",baseImg:d7},e3:{id:"e3",baseImg:"cerveza-500cc.webp"},pi1:''',
     "Beer product image mapping",
 )
 replace_once(

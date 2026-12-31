@@ -75,15 +75,9 @@ replace_once(
 )
 
 
-replace_once(
-    "var ws=null,joined=false,reconnectTimer=null,heartbeatTimer=null,closing=false,lastRecoveryAt=0;",
-    "var ws=null,joined=false,reconnectTimer=null,heartbeatTimer=null,closing=false,lastRecoveryAt=0,recoveryInFlight=false;",
-    "Track in-flight recovery polling",
-)
-
 # Keep the live board fresh even when a Realtime INSERT notification is delayed.
 replace_once(
-    "async function recoverRecent(){\\ntry{",
+    "var recoveryInFlight=false;\\nasync function recoverRecent(){\\nif(recoveryInFlight)return;recoveryInFlight=true;\\ntry{",
     "async function recoverRecent(){\\nif(recoveryInFlight)return;recoveryInFlight=true;\\ntry{",
     "Prevent overlapping recovery polls",
 )

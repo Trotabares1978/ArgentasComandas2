@@ -79,7 +79,6 @@ replace_once(
 replace_once(
     "async function recoverRecent(){\\ntry{",
     "var recoveryInFlight=false;\\nasync function recoverRecent(){\\nif(recoveryInFlight)return;recoveryInFlight=true;\\ntry{",
-    "async function recoverRecent(){\\nif(recoveryInFlight)return;recoveryInFlight=true;\\ntry{",
     "Prevent overlapping recovery polls",
 )
 replace_once(

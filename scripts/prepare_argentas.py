@@ -77,18 +77,18 @@ replace_once(
 
 # Keep the live board fresh even when a Realtime INSERT notification is delayed.
 replace_once(
-    "async function recoverRecent(){\\ntry{",
-    "var recoveryInFlight=false;\\nasync function recoverRecent(){\\nif(recoveryInFlight)return;recoveryInFlight=true;\\ntry{",
+    "async function recoverRecent(){\ntry{",
+    "var recoveryInFlight=false;\nasync function recoverRecent(){\nif(recoveryInFlight)return;recoveryInFlight=true;\ntry{",
     "Prevent overlapping recovery polls",
 )
 replace_once(
-    "}catch(e){console.warn('Argentas Supabase recovery error',e)}\\n}\\nfunction stopHeartbeat()",
-    "}catch(e){console.warn('Argentas Supabase recovery error',e)}finally{recoveryInFlight=false}\\n}\\nfunction stopHeartbeat()",
+    "}catch(e){console.warn('Argentas Supabase recovery error',e)}\n}\nfunction stopHeartbeat()",
+    "}catch(e){console.warn('Argentas Supabase recovery error',e)}finally{recoveryInFlight=false}\n}\nfunction stopHeartbeat()",
     "Release recovery poll lock",
 )
 replace_once(
     "setTimeout(connect,50);",
-    "setInterval(function(){if(joined&&!closing)recoverRecent()},3000);\\nsetTimeout(connect,50);",
+    "setInterval(function(){if(joined&&!closing)recoverRecent()},3000);\nsetTimeout(connect,50);",
     "Poll recent commands as Realtime fallback",
 )
 replace_once(

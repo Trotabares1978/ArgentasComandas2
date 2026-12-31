@@ -56,5 +56,23 @@ replace_once(
     "Retry after Supabase channel error",
 )
 
+
+# Add the beer product and image mapping to the generated app bundle.
+replace_once(
+    """{id:"e2",name:"Lata de Gaseosa",category:"Extras",price:2000,cost:900,desc:"Lata 354ml",active:!0,featured:!1},{id:"pi1"""",
+    """{id:"e2",name:"Lata de Gaseosa",category:"Extras",price:2000,cost:900,desc:"Lata 354ml",active:!0,featured:!1},{id:"e3",name:"Lata de cerveza 500 cc",category:"Extras",price:3000,cost:1500,desc:"Lata de cerveza 500 cc",active:!0,featured:!1},{id:"pi1"""",
+    "Beer product in default catalog",
+)
+replace_once(
+    """e2:{id:"e2",baseImg:d7},pi1:""",
+    """e2:{id:"e2",baseImg:d7},e3:{id:"e3",baseImg:"cerveza-500cc.svg"},pi1:""",
+    "Beer product image mapping",
+)
+replace_once(
+    """(k.category==="Milanesas"||k.category==="Pizzas")&&!B.has(k.id)""",
+    """(k.category==="Milanesas"||k.category==="Pizzas"||k.id==="e3")&&!B.has(k.id)""",
+    "Migrate beer into existing product catalogs",
+)
+
 (assets/"index.html").write_text(html,encoding="utf-8")
 print(f"Argentas 232 canónico preparado: {len(html)} caracteres desde {len(parts)} partes")
